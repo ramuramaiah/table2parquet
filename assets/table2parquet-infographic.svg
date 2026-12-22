@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title description">
+  <title id="title">table2parquet archival workflow</title>
+  <desc id="description">A workflow showing JSON configuration and connection settings feeding DuckDB, which selects MySQL root rows and dependent rows, exports Parquet files child-first, and optionally deletes archived rows after publication.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10172a"/>
+      <stop offset="1" stop-color="#080d18"/>
+    </linearGradient>
+    <linearGradient id="duckdb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#203956"/>
+      <stop offset="1" stop-color="#17263d"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#6d829f"/>
+    </marker>
+    <marker id="teal-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#39d6bd"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; }
+      .muted { fill: #aab8cc; }
+      .body { fill: #dce6f2; font-size: 17px; }
+      .small { fill: #aab8cc; font-size: 14px; }
+      .label { font-size: 13px; font-weight: 700; letter-spacing: 1.4px; }
+      .card { fill: #121c2e; stroke: #2c3b52; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="900" rx="28" fill="url(#background)"/>
+  <circle cx="1080" cy="85" r="150" fill="#4f46e5" opacity=".08"/>
+  <circle cx="95" cy="810" r="180" fill="#14b8a6" opacity=".06"/>
+
+  <text x="66" y="83" fill="#f4f7fb" font-size="42" font-weight="750">table2parquet</text>
+  <text x="68" y="119" class="muted" font-size="19">Configurable MySQL → Parquet archival, powered by DuckDB</text>
+  <rect x="952" y="56" width="178" height="37" rx="18" fill="#1b3040" stroke="#285b5b"/>
+  <circle cx="974" cy="74" r="5" fill="#39d6bd"/>
+  <text x="989" y="79" fill="#b9f4e9" font-size="13" font-weight="700" letter-spacing=".8">PYTHON · DUCKDB</text>
+
+  <!-- Main flow cards -->
+  <rect x="62" y="176" width="274" height="378" rx="18" class="card"/>
+  <rect x="62" y="176" width="274" height="7" rx="4" fill="#54a8ff"/>
+  <circle cx="98" cy="222" r="19" fill="#193653"/>
+  <path d="M86 216h24M86 222h24M86 228h24M90 211v22m16-22v22" stroke="#7ec2ff" stroke-width="2" stroke-linecap="round"/>
+  <text x="128" y="228" fill="#f4f7fb" font-size="22" font-weight="700">MySQL source</text>
+  <text x="86" y="276" class="label" fill="#7ec2ff">ROOT TABLE</text>
+  <rect x="86" y="290" width="226" height="52" rx="10" fill="#18283c"/>
+  <text x="104" y="322" class="body" font-weight="650">Selected root records</text>
+  <text x="86" y="376" class="label" fill="#7ec2ff">RELATED TABLES</text>
+  <rect x="86" y="391" width="226" height="52" rx="10" fill="#18283c"/>
+  <text x="104" y="423" class="body">Dependent rows</text>
+  <path d="M198 448v26m0 0-8-8m8 8 8-8" fill="none" stroke="#637d9b" stroke-width="2" stroke-linecap="round"/>
+  <text x="86" y="503" class="small">Filtered by configured predicates</text>
+  <text x="86" y="526" class="small">and relationship join keys</text>
+
+  <path d="M342 363h51" fill="none" stroke="#6d829f" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect x="404" y="160" width="394" height="410" rx="18" fill="url(#duckdb)" stroke="#3c6178" stroke-width="1.7"/>
+  <rect x="404" y="160" width="394" height="7" rx="4" fill="#39d6bd"/>
+  <path d="M439 203h30l11 11-11 11h-30l-11-11z" fill="#123d42" stroke="#39d6bd"/>
+  <text x="491" y="221" fill="#f4f7fb" font-size="22" font-weight="700">DuckDB archive pipeline</text>
+  <text x="438" y="259" fill="#7ee8d8" class="label">INITIAL SETUP</text>
+  <rect x="438" y="273" width="326" height="42" rx="9" fill="#14283a" stroke="#2e5264"/>
+  <text x="455" y="299" fill="#dce6f2" font-size="16" font-family="Consolas, monospace">INSTALL mysql  ·  LOAD mysql</text>
+
+  <circle cx="455" cy="351" r="13" fill="#39d6bd"/>
+  <text x="451" y="356" fill="#0c1723" font-size="13" font-weight="800">1</text>
+  <text x="480" y="357" fill="#f4f7fb" font-size="17" font-weight="650">Attach MySQL &amp; select root keys</text>
+  <text x="480" y="380" class="small">Apply predicates; batch matching keys</text>
+
+  <circle cx="455" cy="418" r="13" fill="#39d6bd"/>
+  <text x="451" y="423" fill="#0c1723" font-size="13" font-weight="800">2</text>
+  <text x="480" y="424" fill="#f4f7fb" font-size="17" font-weight="650">Follow configured relationships</text>
+  <text x="480" y="447" class="small">Export dependent tables child-first</text>
+
+  <circle cx="455" cy="485" r="13" fill="#39d6bd"/>
+  <text x="451" y="490" fill="#0c1723" font-size="13" font-weight="800">3</text>
+  <text x="480" y="491" fill="#f4f7fb" font-size="17" font-weight="650">Write &amp; validate Parquet batches</text>
+  <text x="480" y="514" class="small">Publish the completed timestamped run</text>
+
+  <path d="M804 363h48" fill="none" stroke="#39d6bd" stroke-width="3" marker-end="url(#teal-arrow)"/>
+
+  <rect x="864" y="176" width="274" height="378" rx="18" class="card"/>
+  <rect x="864" y="176" width="274" height="7" rx="4" fill="#b39aff"/>
+  <circle cx="900" cy="222" r="19" fill="#302858"/>
+  <path d="M891 211h15l6 6v17h-21zM906 211v7h6M896 224h11m-11 5h11" fill="none" stroke="#c4b2ff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="930" y="228" fill="#f4f7fb" font-size="22" font-weight="700">Parquet archive</text>
+  <text x="888" y="279" class="label" fill="#c4b2ff">TIMESTAMPED RUN</text>
+  <rect x="888" y="294" width="226" height="55" rx="10" fill="#211d3b"/>
+  <text x="905" y="327" fill="#e8e0ff" font-size="15" font-family="Consolas, monospace">archive/&lt;run-id&gt;/</text>
+  <rect x="888" y="370" width="226" height="43" rx="8" fill="#1a2338"/>
+  <path d="M904 383h17l5 5v18h-22zM921 383v6h5" fill="none" stroke="#b39aff" stroke-width="1.5"/>
+  <text x="938" y="397" class="small" font-size="12">root_entity-00001.parquet</text>
+  <rect x="888" y="424" width="226" height="43" rx="8" fill="#1a2338"/>
+  <path d="M904 437h17l5 5v18h-22zM921 437v6h5" fill="none" stroke="#b39aff" stroke-width="1.5"/>
+  <text x="938" y="451" class="small" font-size="12">child_entity-00001.parquet</text>
+  <text x="888" y="507" class="small">One file per table and key batch</text>
+  <text x="888" y="530" class="small">Validated before publication</text>
+
+  <!-- Configuration and safety -->
+  <path d="M318 630v-27h199v-26" fill="none" stroke="#6d829f" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+  <rect x="62" y="630" width="494" height="200" rx="18" class="card"/>
+  <rect x="62" y="630" width="7" height="200" rx="4" fill="#f5bd61"/>
+  <text x="91" y="671" fill="#f5d28e" class="label">CONFIGURE ONCE · config/archive.json</text>
+  <text x="91" y="710" class="body">Root table + key</text>
+  <text x="91" y="741" class="body">Predicates + date rules</text>
+  <text x="91" y="772" class="body">Child-to-parent relationships</text>
+  <line x1="319" y1="695" x2="319" y2="796" stroke="#34435a"/>
+  <text x="345" y="710" class="body">Credentials via environment</text>
+  <text x="345" y="741" class="body">or CLI arguments</text>
+  <rect x="345" y="761" width="175" height="35" rx="17" fill="#3a2c17"/>
+  <text x="360" y="784" fill="#f5d28e" font-size="13" font-weight="700">CLI OVERRIDES ENV</text>
+
+  <rect x="586" y="630" width="552" height="200" rx="18" class="card"/>
+  <rect x="586" y="630" width="7" height="200" rx="4" fill="#ff8f78"/>
+  <text x="615" y="671" fill="#ffab98" class="label">SAFE, EXPLICIT DELETION</text>
+  <rect x="615" y="691" width="133" height="35" rx="17" fill="#193c38"/>
+  <text x="635" y="714" fill="#9cf0df" font-size="13" font-weight="750">DEFAULT: KEEP</text>
+  <text x="615" y="757" class="body">Use --delete only to remove archived MySQL rows.</text>
+  <text x="615" y="786" class="small">Export &amp; validate → publish files → delete child-first</text>
+  <text x="615" y="809" class="small">Pause writes to selected records before enabling deletion.</text>
+
+  <text x="62" y="866" fill="#72839b" font-size="13">Metadata-driven · batched · non-destructive by default</text>
+</svg>

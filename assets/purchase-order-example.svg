@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 850" role="img" aria-labelledby="title description">
+  <title id="title">Purchase order archive test example</title>
+  <desc id="description">The test selects purchase order 1 because its status is ARCHIVABLE. Its order line 101, invoice 301 and invoice line 401, and shipment notice 501 and shipment line 601 follow the configured foreign-key paths. Purchase order 2 and its dependent rows are excluded.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10172a"/>
+      <stop offset="1" stop-color="#080d18"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#39d6bd"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; }
+      .muted { fill: #aab8cc; }
+      .body { fill: #dce6f2; font-size: 17px; }
+      .small { fill: #aab8cc; font-size: 14px; }
+      .card { fill: #121c2e; stroke: #2c3b52; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect width="1300" height="850" rx="28" fill="url(#background)"/>
+  <circle cx="1180" cy="80" r="160" fill="#4f46e5" opacity=".07"/>
+
+  <text x="64" y="76" fill="#f4f7fb" font-size="34" font-weight="750">Purchase-order archive example</text>
+  <text x="66" y="109" class="muted" font-size="17">Sample rows from test_purchase_order_graph_exports_selected_root_and_dependent_rows</text>
+  <rect x="66" y="130" width="408" height="34" rx="17" fill="#193c38"/>
+  <circle cx="86" cy="147" r="5" fill="#39d6bd"/>
+  <text x="101" y="152" fill="#9cf0df" font-size="13" font-weight="750" letter-spacing=".6">FILTER: status = ARCHIVABLE  →  po_id = 1</text>
+
+  <!-- Selected root row -->
+  <rect x="442" y="187" width="416" height="125" rx="16" fill="#17312f" stroke="#39d6bd" stroke-width="2"/>
+  <rect x="442" y="187" width="416" height="6" rx="3" fill="#39d6bd"/>
+  <text x="466" y="222" fill="#9cf0df" font-size="13" font-weight="750" letter-spacing="1.2">ROOT · PURCHASE_ORDER</text>
+  <text x="466" y="253" fill="#f4f7fb" font-size="21" font-weight="700">po_id = 1</text>
+  <text x="466" y="283" class="body">buyer_id 11  ·  supplier_id 21</text>
+  <text x="729" y="253" fill="#9cf0df" font-size="15" font-weight="700">ARCHIVABLE</text>
+  <text x="729" y="283" class="small">created 2026-01-01</text>
+
+  <!-- Configured root relationships -->
+  <path d="M500 312v37H240v29" fill="none" stroke="#39d6bd" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M650 312v66" fill="none" stroke="#39d6bd" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M800 312v37h260v29" fill="none" stroke="#39d6bd" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="340" y="346" fill="#9cf0df" font-size="12" font-weight="700">po_id</text>
+  <text x="659" y="358" fill="#9cf0df" font-size="12" font-weight="700">po_id</text>
+  <text x="965" y="346" fill="#9cf0df" font-size="12" font-weight="700">po_id</text>
+
+  <!-- First-level dependent rows -->
+  <rect x="65" y="385" width="350" height="170" rx="15" class="card"/>
+  <rect x="65" y="385" width="350" height="5" rx="3" fill="#54a8ff"/>
+  <text x="88" y="423" fill="#7ec2ff" font-size="12" font-weight="750" letter-spacing="1">PURCHASE_ORDER_LINE</text>
+  <text x="88" y="456" fill="#f4f7fb" font-size="19" font-weight="700">line_id = 101</text>
+  <text x="88" y="487" class="body">po_id 1  ·  item_id 1001</text>
+  <text x="88" y="518" class="body">qty 2  ·  price $5.50</text>
+  <text x="88" y="541" class="small">FK: po_id → purchase_order</text>
+
+  <rect x="475" y="385" width="350" height="170" rx="15" class="card"/>
+  <rect x="475" y="385" width="350" height="5" rx="3" fill="#b39aff"/>
+  <text x="498" y="423" fill="#c4b2ff" font-size="12" font-weight="750" letter-spacing="1">INVOICE</text>
+  <text x="498" y="456" fill="#f4f7fb" font-size="19" font-weight="700">invoice_id = 301</text>
+  <text x="498" y="487" class="body">po_id 1  ·  date 2026-01-10</text>
+  <text x="498" y="518" class="body">PAID  ·  amount $11.00</text>
+  <text x="498" y="541" class="small">FK: po_id → purchase_order</text>
+
+  <rect x="885" y="385" width="350" height="170" rx="15" class="card"/>
+  <rect x="885" y="385" width="350" height="5" rx="3" fill="#f5bd61"/>
+  <text x="908" y="423" fill="#f5d28e" font-size="12" font-weight="750" letter-spacing="1">SHIPMENT_NOTICE</text>
+  <text x="908" y="456" fill="#f4f7fb" font-size="19" font-weight="700">asn_id = 501</text>
+  <text x="908" y="487" class="body">po_id 1  ·  shipped 2026-01-12</text>
+  <text x="908" y="518" class="body">carrier Carrier A</text>
+  <text x="908" y="541" class="small">FK: po_id → purchase_order</text>
+
+  <!-- Configured second-level relationships -->
+  <path d="M650 555v61" fill="none" stroke="#39d6bd" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M1060 555v61" fill="none" stroke="#39d6bd" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="659" y="590" fill="#9cf0df" font-size="12" font-weight="700">invoice_id</text>
+  <text x="1069" y="590" fill="#9cf0df" font-size="12" font-weight="700">asn_id</text>
+
+  <!-- Detail rows -->
+  <rect x="475" y="625" width="350" height="135" rx="15" class="card"/>
+  <rect x="475" y="625" width="350" height="5" rx="3" fill="#b39aff"/>
+  <text x="498" y="662" fill="#c4b2ff" font-size="12" font-weight="750" letter-spacing="1">INVOICE_LINE</text>
+  <text x="498" y="694" fill="#f4f7fb" font-size="18" font-weight="700">invoice_line_id = 401</text>
+  <text x="498" y="723" class="body">invoice_id 301  ·  line_id 101</text>
+  <text x="498" y="746" class="small">qty 2  ·  amount $11.00</text>
+
+  <rect x="885" y="625" width="350" height="135" rx="15" class="card"/>
+  <rect x="885" y="625" width="350" height="5" rx="3" fill="#f5bd61"/>
+  <text x="908" y="662" fill="#f5d28e" font-size="12" font-weight="750" letter-spacing="1">SHIPMENT_LINE</text>
+  <text x="908" y="694" fill="#f4f7fb" font-size="18" font-weight="700">shipment_line_id = 601</text>
+  <text x="908" y="723" class="body">asn_id 501  ·  line_id 101</text>
+  <text x="908" y="746" class="small">qty 2</text>
+
+  <!-- Excluded root and dependent rows -->
+  <rect x="65" y="625" width="350" height="157" rx="15" fill="#101827" stroke="#344154" stroke-width="1.5"/>
+  <text x="88" y="660" fill="#8290a5" font-size="12" font-weight="750" letter-spacing="1">NOT SELECTED</text>
+  <text x="88" y="692" fill="#c4cedb" font-size="18" font-weight="700">purchase_order · po_id 2</text>
+  <text x="88" y="719" class="small">status KEEP · dependent rows excluded</text>
+  <text x="88" y="745" fill="#8290a5" font-size="12">line 201 · invoice 302 · invoice line 402</text>
+  <text x="88" y="767" fill="#8290a5" font-size="12">ASN 502 · shipment line 602</text>
+
+  <circle cx="73" cy="806" r="5" fill="#39d6bd"/>
+  <text x="88" y="811" class="small">Solid arrows show configured traversal paths. Both detail rows also carry line_id 101.</text>
+  <text x="1004" y="811" fill="#72839b" font-size="13">Selected row counts: 1 per table</text>
+</svg>

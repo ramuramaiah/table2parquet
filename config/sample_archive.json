@@ -1,0 +1,41 @@
+{
+  "archive": {
+    "root_table": "purchase_order",
+    "root_key": "po_id",
+    "predicates": [
+      {
+        "column": "status",
+        "operator": "=",
+        "value": "APPROVED"
+      }
+    ],
+    "output_dir": "archive/purchase_orders",
+    "relationships": [
+      {
+        "table": "purchase_order_line",
+        "parent": "purchase_order",
+        "join_key": "po_id"
+      },
+      {
+        "table": "invoice",
+        "parent": "purchase_order",
+        "join_key": "po_id"
+      },
+      {
+        "table": "invoice_line",
+        "parent": "invoice",
+        "join_key": "invoice_id"
+      },
+      {
+        "table": "shipment_notice",
+        "parent": "purchase_order",
+        "join_key": "po_id"
+      },
+      {
+        "table": "shipment_line",
+        "parent": "shipment_notice",
+        "join_key": "asn_id"
+      }
+    ]
+  }
+}

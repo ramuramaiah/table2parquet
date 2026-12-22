@@ -1,0 +1,28 @@
+{
+  "archive": {
+    "root_table": "root_entity",
+    "root_key": "root_id",
+    "predicates": [
+      {
+        "column": "state",
+        "operator": "=",
+        "value": "ARCHIVABLE"
+      },
+      {
+        "column": "created_at",
+        "operator": "<",
+        "value": {
+          "days_ago": 365
+        }
+      }
+    ],
+    "output_dir": "archive",
+    "relationships": [
+      {
+        "table": "child_entity",
+        "parent": "root_entity",
+        "join_key": "join_id"
+      }
+    ]
+  }
+}
